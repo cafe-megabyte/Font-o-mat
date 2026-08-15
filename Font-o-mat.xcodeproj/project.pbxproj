@@ -1,0 +1,474 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000000000000000000001 /* FontOMatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* FontOMatApp.swift */; };
+		100000000000000000000002 /* BundledFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* BundledFont.swift */; };
+		100000000000000000000003 /* BundleFontRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* BundleFontRepository.swift */; };
+		100000000000000000000004 /* CoreTextFontService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* CoreTextFontService.swift */; };
+		100000000000000000000005 /* FontStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* FontStore.swift */; };
+		100000000000000000000006 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* ContentView.swift */; };
+		100000000000000000000007 /* OperationResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* OperationResultView.swift */; };
+		100000000000000000000008 /* FontInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* FontInfoView.swift */; };
+		100000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000A /* Assets.xcassets */; };
+		10000000000000000000000A /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000B /* Fonts */; };
+		10000000000000000000000B /* BundleFontRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000D /* BundleFontRepositoryTests.swift */; };
+		10000000000000000000000C /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000010 /* XCTest.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		700000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B00000000000000000000001;
+			remoteInfo = "Font-o-mat";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		200000000000000000000001 /* FontOMatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontOMatApp.swift; sourceTree = "<group>"; };
+		200000000000000000000002 /* BundledFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledFont.swift; sourceTree = "<group>"; };
+		200000000000000000000003 /* BundleFontRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleFontRepository.swift; sourceTree = "<group>"; };
+		200000000000000000000004 /* CoreTextFontService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTextFontService.swift; sourceTree = "<group>"; };
+		200000000000000000000005 /* FontStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontStore.swift; sourceTree = "<group>"; };
+		200000000000000000000006 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		200000000000000000000007 /* OperationResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationResultView.swift; sourceTree = "<group>"; };
+		200000000000000000000008 /* FontInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontInfoView.swift; sourceTree = "<group>"; };
+		200000000000000000000009 /* FontOMat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FontOMat.entitlements; sourceTree = "<group>"; };
+		20000000000000000000000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		20000000000000000000000B /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fonts; sourceTree = "<group>"; };
+		20000000000000000000000C /* Font-o-mat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Font-o-mat.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		20000000000000000000000D /* BundleFontRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleFontRepositoryTests.swift; sourceTree = "<group>"; };
+		20000000000000000000000E /* FontOMatTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FontOMatTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		20000000000000000000000F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		200000000000000000000010 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		400000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		400000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10000000000000000000000C /* XCTest.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		300000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000002 /* FontOMat */,
+				300000000000000000000007 /* FontOMatTests */,
+				20000000000000000000000F /* README.md */,
+				300000000000000000000008 /* Frameworks */,
+				300000000000000000000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		300000000000000000000002 /* FontOMat */ = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000003 /* Sources */,
+				20000000000000000000000A /* Assets.xcassets */,
+				20000000000000000000000B /* Fonts */,
+				200000000000000000000009 /* FontOMat.entitlements */,
+			);
+			path = FontOMat;
+			sourceTree = "<group>";
+		};
+		300000000000000000000003 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000001 /* FontOMatApp.swift */,
+				300000000000000000000004 /* Models */,
+				300000000000000000000005 /* Services */,
+				300000000000000000000006 /* Store */,
+				30000000000000000000000A /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		300000000000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000002 /* BundledFont.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		300000000000000000000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000003 /* BundleFontRepository.swift */,
+				200000000000000000000004 /* CoreTextFontService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		300000000000000000000006 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000005 /* FontStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		300000000000000000000007 /* FontOMatTests */ = {
+			isa = PBXGroup;
+			children = (
+				20000000000000000000000D /* BundleFontRepositoryTests.swift */,
+			);
+			path = FontOMatTests;
+			sourceTree = "<group>";
+		};
+		300000000000000000000008 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000010 /* XCTest.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		300000000000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				20000000000000000000000C /* Font-o-mat.app */,
+				20000000000000000000000E /* FontOMatTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		30000000000000000000000A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000006 /* ContentView.swift */,
+				200000000000000000000008 /* FontInfoView.swift */,
+				200000000000000000000007 /* OperationResultView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B00000000000000000000001 /* Font-o-mat */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 500000000000000000000002 /* Build configuration list for PBXNativeTarget "Font-o-mat" */;
+			buildPhases = (
+				400000000000000000000002 /* Sources */,
+				400000000000000000000001 /* Frameworks */,
+				400000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Font-o-mat";
+			packageProductDependencies = (
+			);
+			productName = FontOMat;
+			productReference = 20000000000000000000000C /* Font-o-mat.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C00000000000000000000001 /* FontOMatTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 500000000000000000000003 /* Build configuration list for PBXNativeTarget "FontOMatTests" */;
+			buildPhases = (
+				400000000000000000000005 /* Sources */,
+				400000000000000000000004 /* Frameworks */,
+				400000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				700000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = FontOMatTests;
+			packageProductDependencies = (
+			);
+			productName = FontOMatTests;
+			productReference = 20000000000000000000000E /* FontOMatTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					B00000000000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					C00000000000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = B00000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = 500000000000000000000001 /* Build configuration list for PBXProject "Font-o-mat" */;
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				Base,
+			);
+			mainGroup = 300000000000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 300000000000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B00000000000000000000001 /* Font-o-mat */,
+				C00000000000000000000001 /* FontOMatTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		400000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000009 /* Assets.xcassets in Resources */,
+				10000000000000000000000A /* Fonts in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		400000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		400000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000001 /* FontOMatApp.swift in Sources */,
+				100000000000000000000002 /* BundledFont.swift in Sources */,
+				100000000000000000000003 /* BundleFontRepository.swift in Sources */,
+				100000000000000000000004 /* CoreTextFontService.swift in Sources */,
+				100000000000000000000005 /* FontStore.swift in Sources */,
+				100000000000000000000006 /* ContentView.swift in Sources */,
+				100000000000000000000007 /* OperationResultView.swift in Sources */,
+				100000000000000000000008 /* FontInfoView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		400000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10000000000000000000000B /* BundleFontRepositoryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		700000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B00000000000000000000001 /* Font-o-mat */;
+			targetProxy = 700000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		600000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		600000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		600000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = FontOMat/FontOMat.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7V6H28ZHKW;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Font-o-mat";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.cafe-megabyte.Font-o-mat";
+				PRODUCT_MODULE_NAME = FontOMat;
+				PRODUCT_NAME = "Font-o-mat";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		600000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = FontOMat/FontOMat.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7V6H28ZHKW;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Font-o-mat";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.cafe-megabyte.Font-o-mat";
+				PRODUCT_MODULE_NAME = FontOMat;
+				PRODUCT_NAME = "Font-o-mat";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		600000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.local.FontOMatTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Font-o-mat.app/Font-o-mat";
+			};
+			name = Debug;
+		};
+		600000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.local.FontOMatTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Font-o-mat.app/Font-o-mat";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		500000000000000000000001 /* Build configuration list for PBXProject "Font-o-mat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				600000000000000000000001 /* Debug */,
+				600000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		500000000000000000000002 /* Build configuration list for PBXNativeTarget "Font-o-mat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				600000000000000000000003 /* Debug */,
+				600000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		500000000000000000000003 /* Build configuration list for PBXNativeTarget "FontOMatTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				600000000000000000000005 /* Debug */,
+				600000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000001 /* Project object */;
+}
