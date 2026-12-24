@@ -1,3 +1,10 @@
-.DS_Store
+# Your own fonts, bundled at build time (see README.md)
+FontOMat/Fonts/*
+!FontOMat/Fonts/.gitkeep
+
+# Xcode
 xcuserdata/
 *.xcuserstate
+
+# macOS metadata
+.DS_Store
