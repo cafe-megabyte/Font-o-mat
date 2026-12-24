@@ -2,6 +2,9 @@
 FontOMat/Fonts/*
 !FontOMat/Fonts/.gitkeep
 
+# Build number, written before every build (see Config/Version.xcconfig)
+Config/BuildNumber.xcconfig
+
 # Xcode
 xcuserdata/
 *.xcuserstate

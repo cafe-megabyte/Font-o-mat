@@ -40,7 +40,9 @@ xcodebuild test -project Font-o-mat.xcodeproj -scheme Font-o-mat \
 ```
 
 - **Tests** also pass without fonts. With fonts, they report files that cannot be read.
-- **Build number:** a build phase sets it to the current time (`yyyyMMdd.HHmmss`).
+- **Version:** set `MARKETING_VERSION` only in `Config/Version.xcconfig`. The build number (`yyyyMMdd.HHmmss`)
+  is written before every build by a pre-action of the scheme (`Scripts/bump_build_number.sh`); set
+  `KEEP_BUILD_NUMBER = YES` in `Config/BuildNumber.xcconfig` to keep it once. New schemes need the same pre-action.
 - **Translations** are in `FontOMat/Localizable.xcstrings`.
 
 ## License
