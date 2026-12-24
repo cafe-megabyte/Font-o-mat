@@ -1,25 +1,48 @@
-# Font-o-mat
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Docs/icon-dark.png">
+    <img src="Docs/icon-light.png" width="128" alt="Font-o-mat app icon">
+  </picture>
+</p>
 
-Native SwiftUI font-provider app for iOS 26 and later. It discovers all `.otf` and `.ttf` files in the bundled `Fonts` folder at runtime and installs or removes them through Core Text.
+<h1 align="center">Font-o-mat</h1>
 
-## Run on a device
+<p align="center">Your own fonts, installed on your iPhone and iPad.</p>
 
-1. Open `Font-o-mat.xcodeproj` in Xcode 27.1 or later.
-2. Select the **Font-o-mat** target, choose your development team, and use a unique bundle identifier.
-3. In **Signing & Capabilities**, verify that **Fonts → Install Fonts** is enabled.
-4. Run on an iPhone or iPad. Persistent font installation requires the system permission dialog and is best verified on a physical device.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Docs/screenshot-dark.png">
+    <img src="Docs/screenshot-light.png" width="380" alt="Font-o-mat on iPhone Duo">
+  </picture>
+</p>
 
-The project uses a blue Xcode folder reference for `FontOMat/Fonts`. Files added there are copied recursively into the next app build without changes to Swift code or to a static font list.
+Bundles your fonts into an app and installs them system-wide, one by one or all at once, so other apps can use
+them. No configuration profiles, no data leaves the device. English and German. iPhone and iPad, iOS 26 or later.
 
-## Verification
+## Add your fonts
+
+The repository contains no fonts. Bring your own and build the app yourself:
+
+1. Copy your `.otf` and `.ttf` files into `FontOMat/Fonts/`. Subfolders are fine.
+2. Open `Font-o-mat.xcodeproj` in Xcode 27.1 or later. Under **Signing & Capabilities**, choose your team and a
+   bundle identifier of your own.
+3. Run the scheme `Font-o-mat` on your device and tap **Install All**.
+
+There is no list to maintain: every build copies whatever is in the folder into the app, which reads it at launch.
+To add or remove fonts later, change the folder and build again. Git ignores its contents, so your fonts stay private.
+Check that their licenses allow this use.
+
+## Development
 
 ```sh
-DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer \
-  xcodebuild test \
-  -project Font-o-mat.xcodeproj \
-  -scheme Font-o-mat \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
-  CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Font-o-mat.xcodeproj -scheme Font-o-mat \
+  -destination 'platform=iOS Simulator,name=iPhone Duo'
 ```
 
-`CTFontManagerIsSupportedFont` is not available on iOS in Apple's current SDK. The repository therefore validates candidates by their extension and by successfully creating Core Text descriptors from the actual file data.
+- **Tests** also pass without fonts. With fonts, they report files that cannot be read.
+- **Build number:** a build phase sets it to the current time (`yyyyMMdd.HHmmss`).
+- **Translations** are in `FontOMat/Localizable.xcstrings`.
+
+## License
+
+[MIT](LICENSE). It covers the app, not the fonts you add.
