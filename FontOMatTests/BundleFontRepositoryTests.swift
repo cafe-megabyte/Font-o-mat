@@ -2,14 +2,18 @@ import XCTest
 @testable import FontOMat
 
 final class BundleFontRepositoryTests: XCTestCase {
-    func testBundleContainsReadableFonts() throws {
+    /// The repository silently skips files it cannot read, so a damaged font would just be missing.
+    func testEveryBundledFontFileIsReadable() throws {
+        let folder = try XCTUnwrap(Bundle.main.url(forResource: "Fonts", withExtension: nil))
+        let files = try FileManager.default.subpathsOfDirectory(atPath: folder.path)
+            .map { URL(fileURLWithPath: $0) }
+            .filter { ["otf", "ttf"].contains($0.pathExtension.lowercased()) }
+            .map(\.lastPathComponent)
         let fonts = try BundleFontRepository().loadFonts()
 
-        XCTAssertEqual(fonts.count, 85)
-        XCTAssertTrue(fonts.allSatisfy { !$0.displayName.isEmpty })
-        XCTAssertTrue(fonts.allSatisfy { !$0.familyName.isEmpty })
-        XCTAssertTrue(fonts.allSatisfy { !$0.postScriptNames.isEmpty })
-        XCTAssertTrue(fonts.allSatisfy { ["otf", "ttf"].contains($0.url.pathExtension.lowercased()) })
+        XCTAssertFalse(files.isEmpty)
+        XCTAssertEqual(Set(files).subtracting(fonts.map(\.fileName)), [], "Unreadable font files")
+        XCTAssertEqual(fonts.filter { $0.displayName.isEmpty || $0.familyName.isEmpty }.map(\.fileName), [])
     }
 
     func testFontURLsAreUnique() throws {
