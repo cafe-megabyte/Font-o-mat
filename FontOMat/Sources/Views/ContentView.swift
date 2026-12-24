@@ -3,8 +3,19 @@ import SwiftUI
 struct ContentView: View {
     @State private var store = FontStore()
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var showsInfo = false
-    @State private var confirmsRemoveAll = false
+    @State private var isSearching = false
+    /// Shared by all layouts, so folding or resizing keeps the reader's place in the list.
+    @State private var scrolledSection: String?
+
+    private static let controlsID = "controls"
+
+    /// A narrow, tall window scrolls everything together. Any other window has room for two panes.
+    private var usesPanes: Bool {
+        horizontalSizeClass == .regular || verticalSizeClass == .compact
+    }
 
     var body: some View {
         @Bindable var store = store
@@ -23,9 +34,12 @@ struct ContentView: View {
                     fontLibrary
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background { Color(.systemGroupedBackground).ignoresSafeArea() }
             .navigationTitle("Font-o-mat")
             .searchable(
                 text: $store.searchQuery,
+                isPresented: $isSearching,
                 placement: .navigationBarDrawer(displayMode: .always),
                 prompt: "Schriften durchsuchen"
             )
@@ -42,23 +56,35 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { store.refreshRegistrationStatus() }
         }
+        .onChange(of: usesPanes) { _, usesPanes in
+            // In one column the first family sits below the controls. Show both.
+            if !usesPanes, scrolledSection == groupedFonts.first?.family {
+                scrolledSection = Self.controlsID
+            }
+        }
         .sheet(isPresented: $showsInfo) {
             FontInfoView(fontCount: store.fonts.count)
         }
         .sheet(item: $store.lastResult) { result in
             OperationResultView(result: result)
         }
-        .confirmationDialog(
-            "Alle installierten Schriften entfernen?",
-            isPresented: $confirmsRemoveAll,
-            titleVisibility: .visible
-        ) {
-            Button("Alle entfernen", role: .destructive) {
-                Task { await store.uninstall(store.fontsToUninstall) }
+    }
+
+    @ViewBuilder
+    private var fontLibrary: some View {
+        if !usesPanes {
+            fontList(includesControls: true)
+        } else if #available(iOS 27.1, *), verticalSizeClass != .compact {
+            FoldingPanes {
+                controlsPane
+            } list: {
+                fontList(includesControls: false)
             }
-            Button("Abbrechen", role: .cancel) {}
-        } message: {
-            Text("iOS fragt vor der Deinstallation möglicherweise noch einmal nach deiner Zustimmung.")
+        } else {
+            HStack(spacing: 0) {
+                controlsPane
+                fontList(includesControls: false)
+            }
         }
     }
 
@@ -71,9 +97,20 @@ struct ContentView: View {
         }
     }
 
-    private var fontLibrary: some View {
+    private var controlsPane: some View {
         ScrollView {
-            LazyVStack(spacing: 18) {
+            controls(showsSummary: true)
+                .scenePadding(.horizontal)
+                .padding(.bottom)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private func controls(showsSummary: Bool) -> some View {
+        @Bindable var store = store
+
+        return VStack(spacing: 18) {
+            if showsSummary {
                 SummaryCard(
                     installedCount: store.installedCount,
                     totalCount: store.fonts.count,
@@ -84,23 +121,32 @@ struct ContentView: View {
                         Task { await store.install(store.fontsToInstall) }
                     },
                     uninstallAll: {
-                        confirmsRemoveAll = true
+                        Task { await store.uninstall(store.fontsToUninstall) }
                     }
                 )
+            }
 
-                Picker("Filter", selection: Binding(
-                    get: { store.selectedFilter },
-                    set: { store.selectedFilter = $0 }
-                )) {
-                    ForEach(FontFilter.allCases) { filter in
-                        Text(filter.rawValue).tag(filter)
-                    }
+            Picker("Filter", selection: $store.selectedFilter) {
+                ForEach(FontFilter.allCases) { filter in
+                    Text(filter.rawValue).tag(filter)
                 }
-                .pickerStyle(.segmented)
+            }
+            .pickerStyle(.segmented)
+        }
+    }
+
+    private func fontList(includesControls: Bool) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 18) {
+                if includesControls {
+                    // While searching, a short screen needs its space for the results.
+                    controls(showsSummary: !isSearching)
+                        .id(Self.controlsID)
+                }
 
                 if store.filteredFonts.isEmpty {
                     ContentUnavailableView.search(text: store.searchQuery)
-                        .padding(.top, 52)
+                        .padding(.top, includesControls ? 52 : 12)
                 } else {
                     ForEach(groupedFonts, id: \.family) { group in
                         FontFamilySection(
@@ -111,16 +157,43 @@ struct ContentView: View {
                     }
                 }
             }
-            .padding(.horizontal)
+            .scrollTargetLayout()
+            .scenePadding(.horizontal)
+            .padding(.top, includesControls ? 0 : 8)
             .padding(.bottom, 28)
         }
-        .background(Color(.systemGroupedBackground))
+        .scrollPosition(id: $scrolledSection, anchor: .top)
     }
 
     private var groupedFonts: [(family: String, fonts: [BundledFont])] {
         let groups = Dictionary(grouping: store.filteredFonts, by: \.familyName)
         return groups.map { (family: $0.key, fonts: $0.value) }
             .sorted { $0.family.localizedStandardCompare($1.family) == .orderedAscending }
+    }
+}
+
+/// Two panes along the axis the system prefers, kept clear of a partially folded hinge.
+@available(iOS 27.1, *)
+private struct FoldingPanes<Controls: View, List: View>: View {
+    @ViewBuilder let controls: Controls
+    @ViewBuilder let list: List
+    @State private var isFolded = false
+
+    var body: some View {
+        ArrangementView {
+            // Above the list the controls only take the height they need. On a folded device they
+            // fill the half above the hinge, so the list gets the whole half below it.
+            controls
+                .splitArrangementFixedLayoutSize(horizontal: false, vertical: !isFolded)
+        } secondary: {
+            list
+        }
+        .arrangementViewStyle(.split)
+        .onGeometryChange(for: Bool.self) { proxy in
+            !proxy.reservedRegions(kind: .division).isEmpty
+        } action: { isFolded in
+            self.isFolded = isFolded
+        }
     }
 }
 
@@ -132,51 +205,39 @@ private struct SummaryCard: View {
     let canUninstall: Bool
     let installAll: () -> Void
     let uninstallAll: () -> Void
+    @State private var confirmsRemoveAll = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 18) {
-                ZStack {
-                    Circle()
-                        .stroke(.indigo.opacity(0.14), lineWidth: 9)
-                    Circle()
-                        .trim(from: 0, to: progress)
-                        .stroke(
-                            AngularGradient(colors: [.indigo, .purple], center: .center),
-                            style: StrokeStyle(lineWidth: 9, lineCap: .round)
-                        )
-                        .rotationEffect(.degrees(-90))
-                    Text("\(installedCount)")
-                        .font(.title2.bold())
-                        .contentTransition(.numericText())
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 18) {
+                    progressRing
+                    description(title: "Deine Schriftensammlung")
                 }
-                .frame(width: 72, height: 72)
-                .accessibilityLabel("\(installedCount) von \(totalCount) installiert")
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Deine Schriftensammlung")
-                        .font(.headline)
-                    Text("\(totalCount) Schriften im App-Bundle")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text("\(installedCount) installiert")
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.indigo)
+                HStack(spacing: 18) {
+                    progressRing
+                    description(title: "Deine\nSchriftensammlung")
                 }
-                Spacer(minLength: 0)
+                VStack(alignment: .leading, spacing: 12) {
+                    progressRing
+                    description(title: "Deine Schriftensammlung")
+                }
             }
 
             HStack(spacing: 10) {
                 Button(action: installAll) {
-                    Label("Alle installieren", systemImage: "square.and.arrow.down")
-                        .frame(maxWidth: .infinity)
+                    ViewThatFits(in: .horizontal) {
+                        Label("Alle installieren", systemImage: "square.and.arrow.down")
+                        Text("Alle installieren")
+                    }
+                    .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(isBusy || !canInstall)
 
                 Menu {
                     Button("Installierte entfernen", systemImage: "trash", role: .destructive) {
-                        uninstallAll()
+                        confirmsRemoveAll = true
                     }
                     .disabled(!canUninstall)
                 } label: {
@@ -186,6 +247,16 @@ private struct SummaryCard: View {
                 .buttonStyle(.bordered)
                 .disabled(isBusy)
                 .accessibilityLabel("Weitere Aktionen")
+                .confirmationDialog(
+                    "Alle installierten Schriften entfernen?",
+                    isPresented: $confirmsRemoveAll,
+                    titleVisibility: .visible
+                ) {
+                    Button("Alle entfernen", role: .destructive, action: uninstallAll)
+                    Button("Abbrechen", role: .cancel) {}
+                } message: {
+                    Text("iOS fragt vor der Deinstallation möglicherweise noch einmal nach deiner Zustimmung.")
+                }
             }
 
             if isBusy {
@@ -207,6 +278,38 @@ private struct SummaryCard: View {
                 .stroke(.indigo.opacity(0.12))
         }
         .padding(.top, 8)
+    }
+
+    private var progressRing: some View {
+        ZStack {
+            Circle()
+                .stroke(.indigo.opacity(0.14), lineWidth: 9)
+            Circle()
+                .trim(from: 0, to: progress)
+                .stroke(
+                    AngularGradient(colors: [.indigo, .purple], center: .center),
+                    style: StrokeStyle(lineWidth: 9, lineCap: .round)
+                )
+                .rotationEffect(.degrees(-90))
+            Text("\(installedCount)")
+                .font(.title2.bold())
+                .contentTransition(.numericText())
+        }
+        .frame(width: 72, height: 72)
+        .accessibilityLabel("\(installedCount) von \(totalCount) installiert")
+    }
+
+    private func description(title: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.headline)
+            Text("\(totalCount) Schriften im App-Bundle")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Text("\(installedCount) installiert")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.indigo)
+        }
     }
 
     private var progress: Double {
@@ -281,13 +384,13 @@ private struct FontRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(font.displayName)
                     .font(.body.weight(.medium))
-                    .lineLimit(1)
-                HStack(spacing: 6) {
-                    Text(font.styleName)
-                    Text("·")
+                    .lineLimit(3)
+                ViewThatFits(in: .horizontal) {
+                    Text("\(font.styleName) · \(font.fileName)")
                     Text(font.fileName)
-                        .lineLimit(1)
+                        .truncationMode(.middle)
                 }
+                .lineLimit(1)
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }

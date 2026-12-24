@@ -4,7 +4,7 @@ Native SwiftUI font-provider app for iOS 26 and later. It discovers all `.otf` a
 
 ## Run on a device
 
-1. Open `Font-o-mat.xcodeproj` in Xcode 27 or later.
+1. Open `Font-o-mat.xcodeproj` in Xcode 27.1 or later.
 2. Select the **Font-o-mat** target, choose your development team, and use a unique bundle identifier.
 3. In **Signing & Capabilities**, verify that **Fonts → Install Fonts** is enabled.
 4. Run on an iPhone or iPad. Persistent font installation requires the system permission dialog and is best verified on a physical device.
