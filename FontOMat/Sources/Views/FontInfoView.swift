@@ -8,26 +8,26 @@ struct FontInfoView: View {
         NavigationStack {
             List {
                 Section {
-                    Label("\(fontCount) mitgelieferte Schriften", systemImage: "textformat")
-                    Label("OTF und TTF", systemImage: "doc")
-                    Label("Persistente Installation", systemImage: "iphone")
+                    Label("\(fontCount) bundled fonts", systemImage: "textformat")
+                    Label("OTF and TTF", systemImage: "doc")
+                    Label("Persistent installation", systemImage: "iphone")
                 }
 
-                Section("So funktioniert es") {
-                    Text("Beim Installieren oder Entfernen zeigt iOS einen Systemdialog. Erst nach deiner Zustimmung wird die Änderung ausgeführt.")
-                    Text("Installierte Schriften findest du auch unter Einstellungen → Allgemein → Schriften.")
-                    Text("Andere Apps müssen eine Schrift gezielt anfordern, bevor sie sie verwenden können.")
+                Section("How It Works") {
+                    Text("iOS shows a system dialog when you install or remove fonts. Nothing changes until you agree.")
+                    Text("You can also find installed fonts in Settings → General → Fonts.")
+                    Text("Other apps have to request a font explicitly before they can use it.")
                 }
 
-                Section("Datenschutz") {
-                    Text("Font-o-mat arbeitet ausschließlich mit den im App-Bundle enthaltenen Dateien und überträgt keine Daten.")
+                Section("Privacy") {
+                    Text("Font-o-mat only works with the files in the app bundle and does not transmit any data.")
                 }
             }
-            .navigationTitle("Über Font-o-mat")
+            .navigationTitle("About Font-o-mat")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Fertig") { dismiss() }
+                    Button("Done") { dismiss() }
                 }
             }
         }

@@ -28,8 +28,8 @@ enum FontOperationKind: String, Sendable {
 
     var title: String {
         switch self {
-        case .install: "Installation"
-        case .uninstall: "Deinstallation"
+        case .install: String(localized: "Installation")
+        case .uninstall: String(localized: "Removal")
         }
     }
 }

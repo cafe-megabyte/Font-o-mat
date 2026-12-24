@@ -17,6 +17,7 @@
 		100000000000000000000008 /* FontInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* FontInfoView.swift */; };
 		100000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000A /* Assets.xcassets */; };
 		10000000000000000000000A /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000B /* Fonts */; };
+		10000000000000000000000E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000012 /* Localizable.xcstrings */; };
 		10000000000000000000000D /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000011 /* AppIcon.icon */; };
 		10000000000000000000000B /* BundleFontRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000D /* BundleFontRepositoryTests.swift */; };
 		10000000000000000000000C /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000010 /* XCTest.framework */; };
@@ -44,6 +45,7 @@
 		200000000000000000000009 /* FontOMat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FontOMat.entitlements; sourceTree = "<group>"; };
 		20000000000000000000000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		200000000000000000000011 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		200000000000000000000012 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		20000000000000000000000B /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fonts; sourceTree = "<group>"; };
 		20000000000000000000000C /* Font-o-mat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Font-o-mat.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		20000000000000000000000D /* BundleFontRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleFontRepositoryTests.swift; sourceTree = "<group>"; };
@@ -89,6 +91,7 @@
 				300000000000000000000003 /* Sources */,
 				20000000000000000000000A /* Assets.xcassets */,
 				200000000000000000000011 /* AppIcon.icon */,
+				200000000000000000000012 /* Localizable.xcstrings */,
 				20000000000000000000000B /* Fonts */,
 				200000000000000000000009 /* FontOMat.entitlements */,
 				280CA88D3030FC5600BA90C2 /* Info.plist */,
@@ -231,11 +234,12 @@
 				};
 			};
 			buildConfigurationList = 500000000000000000000001 /* Build configuration list for PBXProject "Font-o-mat" */;
-			developmentRegion = de;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				de,
+				en,
 				Base,
+				de,
 			);
 			mainGroup = 300000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
@@ -257,6 +261,7 @@
 			files = (
 				100000000000000000000009 /* Assets.xcassets in Resources */,
 				10000000000000000000000D /* AppIcon.icon in Resources */,
+				10000000000000000000000E /* Localizable.xcstrings in Resources */,
 				10000000000000000000000A /* Fonts in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -365,6 +370,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -410,6 +416,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

@@ -26,9 +26,15 @@ struct ContentView: View {
                     loadingView
                 } else if let loadError = store.loadError {
                     ContentUnavailableView(
-                        "Schriften konnten nicht geladen werden",
+                        "Fonts Could Not Be Loaded",
                         systemImage: "exclamationmark.triangle",
                         description: Text(loadError)
+                    )
+                } else if store.fonts.isEmpty {
+                    ContentUnavailableView(
+                        "No Fonts",
+                        systemImage: "textformat",
+                        description: Text("Copy your fonts into the folder “FontOMat/Fonts” and build the app again.")
                     )
                 } else {
                     fontLibrary
@@ -41,7 +47,7 @@ struct ContentView: View {
                 text: $store.searchQuery,
                 isPresented: $isSearching,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Schriften durchsuchen"
+                prompt: "Search fonts"
             )
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -92,7 +98,7 @@ struct ContentView: View {
         VStack(spacing: 16) {
             ProgressView()
                 .controlSize(.large)
-            Text("Schriften werden eingelesen …")
+            Text("Reading fonts…")
                 .foregroundStyle(.secondary)
         }
     }
@@ -128,7 +134,7 @@ struct ContentView: View {
 
             Picker("Filter", selection: $store.selectedFilter) {
                 ForEach(FontFilter.allCases) { filter in
-                    Text(filter.rawValue).tag(filter)
+                    Text(filter.title).tag(filter)
                 }
             }
             .pickerStyle(.segmented)
@@ -212,23 +218,23 @@ private struct SummaryCard: View {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 18) {
                     progressRing
-                    description(title: "Deine Schriftensammlung")
+                    description(title: "Your Font Collection")
                 }
                 HStack(spacing: 18) {
                     progressRing
-                    description(title: "Deine\nSchriftensammlung")
+                    description(title: "Your\nFont Collection")
                 }
                 VStack(alignment: .leading, spacing: 12) {
                     progressRing
-                    description(title: "Deine Schriftensammlung")
+                    description(title: "Your Font Collection")
                 }
             }
 
             HStack(spacing: 10) {
                 Button(action: installAll) {
                     ViewThatFits(in: .horizontal) {
-                        Label("Alle installieren", systemImage: "square.and.arrow.down")
-                        Text("Alle installieren")
+                        Label("Install All", systemImage: "square.and.arrow.down")
+                        Text("Install All")
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -236,7 +242,7 @@ private struct SummaryCard: View {
                 .disabled(isBusy || !canInstall)
 
                 Menu {
-                    Button("Installierte entfernen", systemImage: "trash", role: .destructive) {
+                    Button("Remove Installed", systemImage: "trash", role: .destructive) {
                         confirmsRemoveAll = true
                     }
                     .disabled(!canUninstall)
@@ -246,21 +252,21 @@ private struct SummaryCard: View {
                 }
                 .buttonStyle(.bordered)
                 .disabled(isBusy)
-                .accessibilityLabel("Weitere Aktionen")
+                .accessibilityLabel("More Actions")
                 .confirmationDialog(
-                    "Alle installierten Schriften entfernen?",
+                    "Remove all installed fonts?",
                     isPresented: $confirmsRemoveAll,
                     titleVisibility: .visible
                 ) {
-                    Button("Alle entfernen", role: .destructive, action: uninstallAll)
-                    Button("Abbrechen", role: .cancel) {}
+                    Button("Remove All", role: .destructive, action: uninstallAll)
+                    Button("Cancel", role: .cancel) {}
                 } message: {
-                    Text("iOS fragt vor der Deinstallation möglicherweise noch einmal nach deiner Zustimmung.")
+                    Text("iOS may ask for your permission again before removing them.")
                 }
             }
 
             if isBusy {
-                ProgressView("Systemdialog wird bearbeitet …")
+                ProgressView("Waiting for the system dialog…")
                     .font(.footnote)
             }
         }
@@ -291,22 +297,22 @@ private struct SummaryCard: View {
                     style: StrokeStyle(lineWidth: 9, lineCap: .round)
                 )
                 .rotationEffect(.degrees(-90))
-            Text("\(installedCount)")
+            Text(installedCount, format: .number)
                 .font(.title2.bold())
                 .contentTransition(.numericText())
         }
         .frame(width: 72, height: 72)
-        .accessibilityLabel("\(installedCount) von \(totalCount) installiert")
+        .accessibilityLabel("\(installedCount) of \(totalCount) installed")
     }
 
     private func description(title: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.headline)
-            Text("\(totalCount) Schriften im App-Bundle")
+            Text("\(totalCount) fonts in the app bundle")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Text("\(installedCount) installiert")
+            Text("\(installedCount) installed")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.indigo)
         }
@@ -329,7 +335,7 @@ private struct FontFamilySection: View {
                 Text(family)
                     .font(.headline)
                 Spacer()
-                Text("\(fonts.count)")
+                Text(fonts.count, format: .number)
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -389,7 +395,7 @@ private struct FontRow: View {
                     .font(.body.weight(.medium))
                     .lineLimit(3)
                 ViewThatFits(in: .horizontal) {
-                    Text("\(font.styleName) · \(font.fileName)")
+                    Text(verbatim: "\(font.styleName) · \(font.fileName)")
                     Text(font.fileName)
                         .truncationMode(.middle)
                 }
@@ -433,6 +439,8 @@ private struct FontRow: View {
     }
 
     private var buttonLabel: String {
-        state == .installed ? "\(font.displayName) entfernen" : "\(font.displayName) installieren"
+        state == .installed
+            ? String(localized: "Remove \(font.displayName)")
+            : String(localized: "Install \(font.displayName)")
     }
 }

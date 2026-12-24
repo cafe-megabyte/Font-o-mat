@@ -25,7 +25,7 @@ struct OperationResultView: View {
                 }
 
                 if !result.failures.isEmpty {
-                    Section("Fehler") {
+                    Section("Errors") {
                         ForEach(result.failures) { fileResult in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(fileResult.font.displayName)
@@ -41,8 +41,8 @@ struct OperationResultView: View {
                 }
 
                 if result.cancelledCount > 0 {
-                    Section("Abgebrochen") {
-                        Text("Der Systemdialog wurde für \(result.cancelledCount) Schrift(en) abgebrochen. Es wurden keine stillen Änderungen vorgenommen.")
+                    Section("Cancelled") {
+                        Text("The system dialog was cancelled for \(result.cancelledCount) fonts. Nothing was changed for them.")
                     }
                 }
             }
@@ -50,7 +50,7 @@ struct OperationResultView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Fertig") { dismiss() }
+                    Button("Done") { dismiss() }
                 }
             }
         }
@@ -69,12 +69,12 @@ struct OperationResultView: View {
     }
 
     private var resultTitle: String {
-        if result.isCompleteSuccess { return "Erfolgreich abgeschlossen" }
-        if result.cancelledCount == result.files.count { return "Vorgang abgebrochen" }
-        return "Teilweise abgeschlossen"
+        if result.isCompleteSuccess { return String(localized: "Completed Successfully") }
+        if result.cancelledCount == result.files.count { return String(localized: "Operation Cancelled") }
+        return String(localized: "Partially Completed")
     }
 
     private var summary: String {
-        "\(result.succeededCount) von \(result.files.count) Schrift(en) erfolgreich · \(result.cancelledCount) abgebrochen · \(result.failures.count) fehlgeschlagen"
+        String(localized: "\(result.succeededCount) of \(result.files.count) fonts succeeded · \(result.cancelledCount) cancelled · \(result.failures.count) failed")
     }
 }

@@ -1,7 +1,7 @@
 {
   "groups": [
     {
-      "name": "Grossbuchstabe",
+      "name": "Uppercase",
       "layers": [
         {
           "name": "A",
@@ -46,11 +46,11 @@
       }
     },
     {
-      "name": "Kleinbuchstabe",
+      "name": "Lowercase",
       "layers": [
         {
           "name": "a",
-          "image-name": "a-klein.svg",
+          "image-name": "a-lowercase.svg",
           "glass": true,
           "fill-specializations": [
             {

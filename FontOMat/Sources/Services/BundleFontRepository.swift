@@ -7,7 +7,7 @@ enum BundleFontRepositoryError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .fontsDirectoryMissing:
-            "Der Bundle-Ordner ‚Fonts‘ wurde nicht gefunden."
+            String(localized: "The bundle folder “Fonts” was not found.")
         }
     }
 }

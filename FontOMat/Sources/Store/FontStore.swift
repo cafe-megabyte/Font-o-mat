@@ -2,12 +2,20 @@ import CoreText
 import Foundation
 import Observation
 
-enum FontFilter: String, CaseIterable, Identifiable {
-    case all = "Alle"
-    case available = "Verfügbar"
-    case installed = "Installiert"
+enum FontFilter: CaseIterable, Identifiable {
+    case all
+    case available
+    case installed
 
     var id: Self { self }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .all: "All"
+        case .available: "Available"
+        case .installed: "Installed"
+        }
+    }
 }
 
 @MainActor
