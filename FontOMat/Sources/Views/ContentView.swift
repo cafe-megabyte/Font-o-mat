@@ -358,7 +358,10 @@ private struct FontFamilySection: View {
                     }
                 }
             }
-            .background(.background, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(
+                Color(.secondarySystemGroupedBackground),
+                in: RoundedRectangle(cornerRadius: 18, style: .continuous)
+            )
         }
     }
 }
