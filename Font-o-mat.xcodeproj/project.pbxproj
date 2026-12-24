@@ -17,10 +17,10 @@
 		100000000000000000000008 /* FontInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* FontInfoView.swift */; };
 		100000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000A /* Assets.xcassets */; };
 		10000000000000000000000A /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000B /* Fonts */; };
-		10000000000000000000000E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000012 /* Localizable.xcstrings */; };
-		10000000000000000000000D /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000011 /* AppIcon.icon */; };
 		10000000000000000000000B /* BundleFontRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000D /* BundleFontRepositoryTests.swift */; };
 		10000000000000000000000C /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000010 /* XCTest.framework */; };
+		10000000000000000000000D /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000011 /* AppIcon.icon */; };
+		10000000000000000000000E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000012 /* Localizable.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,17 +44,17 @@
 		200000000000000000000008 /* FontInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontInfoView.swift; sourceTree = "<group>"; };
 		200000000000000000000009 /* FontOMat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FontOMat.entitlements; sourceTree = "<group>"; };
 		20000000000000000000000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		200000000000000000000011 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
-		200000000000000000000012 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		20000000000000000000000B /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fonts; sourceTree = "<group>"; };
 		20000000000000000000000C /* Font-o-mat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Font-o-mat.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		20000000000000000000000D /* BundleFontRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleFontRepositoryTests.swift; sourceTree = "<group>"; };
 		20000000000000000000000E /* FontOMatTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FontOMatTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		20000000000000000000000F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		200000000000000000000010 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
-		280CA88D3030FC5600BA90C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		200000000000000000000011 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		200000000000000000000012 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		200000000000000000000013 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Version.xcconfig; path = Config/Version.xcconfig; sourceTree = "<group>"; };
 		200000000000000000000014 /* BuildNumber.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = BuildNumber.xcconfig; path = Config/BuildNumber.xcconfig; sourceTree = "<group>"; };
+		280CA88D3030FC5600BA90C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -240,7 +240,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2700;
-				LastUpgradeCheck = 2710;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					B00000000000000000000001 = {
 						CreatedOnToolsVersion = 27.0;
@@ -333,6 +333,7 @@
 			baseConfigurationReference = 200000000000000000000013 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
@@ -382,6 +383,7 @@
 			baseConfigurationReference = 200000000000000000000013 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
