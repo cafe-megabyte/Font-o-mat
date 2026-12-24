@@ -1,0 +1,103 @@
+{
+  "groups": [
+    {
+      "name": "Grossbuchstabe",
+      "layers": [
+        {
+          "name": "A",
+          "image-name": "A.svg",
+          "glass": true,
+          "fill": {
+            "solid": "display-p3:1.00000,1.00000,1.00000,1.00000"
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.45
+      }
+    },
+    {
+      "name": "Kleinbuchstabe",
+      "layers": [
+        {
+          "name": "a",
+          "image-name": "a-klein.svg",
+          "glass": true,
+          "fill": {
+            "linear-gradient": [
+              "display-p3:1.00000,0.72000,0.36000,1.00000",
+              "display-p3:1.00000,0.33000,0.52000,1.00000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1
+              }
+            }
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.25
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.49000,0.42000,1.00000,1.00000",
+          "display-p3:0.22000,0.12000,0.74000,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "display-p3:0.20000,0.15000,0.42000,1.00000",
+          "display-p3:0.06000,0.04000,0.16000,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    }
+  ]
+}
